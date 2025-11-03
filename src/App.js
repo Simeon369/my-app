@@ -1,24 +1,47 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { Container, Row, Col, Card } from "react-bootstrap";
+import Name from "./components/Name";
+import Price from "./components/Price";
+import Description from "./components/Description";
+import Image from "./components/Image";
+import product from "./product";
+
+const firstName = "";
 
 function App() {
+  const hasName = Boolean(firstName && firstName.trim());
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Container
+      className="py-5"
+      style={{ minHeight: "100vh", background: "#0f172a" }}
+    >
+      <Row className="justify-content-center">
+        <Col md={8} lg={6}>
+          <Card
+            className="shadow-lg border-0"
+            style={{ overflow: "hidden", borderRadius: 16 }}
+          >
+            <Image
+              className="w-100"
+              style={{ objectFit: "cover", height: 280 }}
+            />
+            <Card.Body>
+              <Card.Title className="fs-3 mb-2">
+                <Name />
+              </Card.Title>
+              <Card.Subtitle className="text-primary fw-semibold mb-3">
+                <Price />
+              </Card.Subtitle>
+              <Card.Text className="text-muted">
+                <Description />
+              </Card.Text>
+            </Card.Body>
+          </Card>
+
+          
+        </Col>
+      </Row>
+    </Container>
   );
 }
 
